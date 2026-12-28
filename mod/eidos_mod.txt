@@ -1,0 +1,12 @@
+name = Pokémon Versão Preta (Português, unofficial)
+order = 0
+description = Unofficial conversion of Elite dos Quatro Traduções' Versão Preta 1.0: Pokémon Black in Portuguese, with eidos's own interface in Portuguese too. Not created or supported by Elite dos Quatro.
+author = Elite dos Quatro Traduções (unofficial conversion and interface by lucasliet)
+version = 1.0.0
+ui_text = ui_text.txt
+game = black
+tags = translation, portuguese, unofficial
+icon = species 643
+link = Versão Preta at Elite dos Quatro | https://e4t.com.br/downloads/arquivo/19-pokemon-versao-preta/
+link = License: CC BY-NC-SA 4.0 | https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt_BR
+link = Interface words by lucasliet | https://github.com/lucasliet/pokemon-bw-ptbr
