@@ -1,5 +1,6 @@
 # On a tag v*: pack the mod folder into mod.bw, write mod.json and publish
-# both as the release (katalogos's workflow, katalogos docs/publishing.md).
+# both as the release (katalogos's workflow, katalogos docs/publishing.md),
+# then attach a manual-install zip with a single top-level versao-preta/ folder.
 name: release
 on:
   push:
@@ -11,3 +12,39 @@ jobs:
     uses: Project-Holon/katalogos/.github/workflows/build-mod.yml@main
     with:
       mod-dir: mod
+  manual-zip:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build manual install zip
+        env:
+          FOLDER: versao-preta
+          ZIP_NAME: versao-preta-${{ github.ref_name }}.zip
+        run: |
+          mkdir -p "dist/${FOLDER}"
+          cp -a mod/. "dist/${FOLDER}/"
+          cp -a README.md LICENSE LICENSE.ui_text "dist/${FOLDER}/"
+          python3 -c "
+          import os, pathlib, zipfile
+          folder = os.environ['FOLDER']
+          zip_path = pathlib.Path('dist') / os.environ['ZIP_NAME']
+          root = pathlib.Path('dist') / folder
+          with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as zf:
+              for path in sorted(p for p in root.rglob('*') if p.is_file()):
+                  zf.write(path, path.relative_to('dist').as_posix())
+          with zipfile.ZipFile(zip_path, 'r') as zf:
+              bad = zf.testzip()
+              assert bad is None, f'corrupt zip entry: {bad}'
+              top = sorted({name.split('/')[0] for name in zf.namelist()})
+              assert top == [folder], f'unexpected top-level entries: {top}'
+              print(f'Built {zip_path} ({len(zf.namelist())} files, {zip_path.stat().st_size} bytes)')
+          "
+      - name: Upload manual install zip to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ZIP_NAME: versao-preta-${{ github.ref_name }}.zip
+        run: |
+          gh release upload "${GITHUB_REF_NAME}" "dist/${ZIP_NAME}" --clobber
