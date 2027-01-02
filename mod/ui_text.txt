@@ -242,6 +242,7 @@ Choose = Escolher
 Choose a Pokemon. = Escolha um Pokémon.
 Choose a Pokémon. = Escolha um Pokémon.
 Choose a card to see it. = Escolha um cartão para vê-lo.
+Choose a game. = Escolha um jogo.
 Choose a name = Escolha um nome
 Choose a style = Escolha um estilo
 Choose where to put it. = Escolha onde colocá-lo.
